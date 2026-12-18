@@ -13,6 +13,7 @@ the UI immediately and reconciled against later data (see ``OptimisticWriteMixin
 
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from homeassistant.components.climate import (
@@ -97,6 +98,10 @@ PRESET_TO_HOLD_STATUS: dict[str, str] = {
 }
 _SETTABLE_PRESETS: tuple[str, ...] = (PRESET_NONE, PRESET_PERMANENT_HOLD, PRESET_TEMPORARY_HOLD)
 
+# How long a written setpoint counts as on its way when the device hasn't reported it yet.
+# A burst of writes was confirmed up to 29.5 s late (home jasper-t5-x2-schedule).
+_PENDING_SETPOINT_TTL = 60.0
+
 # HA has a fixed vocabulary of fan-mode constants (auto/on/off/low/.../diffuse) with no
 # "circulate". fan_modes accepts arbitrary strings, though, so expose the Resideo label
 # verbatim — the app shows "Circulate" — rather than mislabelling it as HA's "Diffuse".
@@ -142,6 +147,8 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
     ) -> None:
         super().__init__(coordinator, mac)
         self._attr_unique_id = f"{mac}_climate"
+        # Auto-mode end -> (value written, monotonic time), until the device reports it.
+        self._pending_setpoints: dict[str, tuple[float, float]] = {}
 
     def _confirmed_values(self) -> dict[str, Any] | None:
         """Current device truth per optimistic facet (see ``OptimisticWriteMixin``)."""
@@ -389,10 +396,36 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
             {key: temperature, "preset": RESIDEO_STATUS_TO_PRESET.get(status)}
         )
 
+    def _setpoint_to_skip(self, key: str, value: float | None) -> bool:
+        """Whether writing ``value`` to one end of the range would change nothing.
+
+        The frontend sends both ends on every change. An end is unchanged when it equals the
+        value last written to it, while the device has yet to report that, or else the value
+        the device reports. Comparing with the optimistic value instead would skip going back
+        to the reported value after the optimistic one expires, and the late write would win.
+        """
+        if value is None:
+            return True
+        device = self.device
+        reported = None
+        if device is not None:
+            reported = device.heat_setpoint if key == "heat_setpoint" else device.cool_setpoint
+        pending = self._pending_setpoints.get(key)
+        if pending is not None and (
+            pending[0] == reported or time.monotonic() - pending[1] > _PENDING_SETPOINT_TTL
+        ):
+            del self._pending_setpoints[key]
+            pending = None
+        return value == (pending[0] if pending is not None else reported)
+
     async def _async_set_range(
         self, low: float | None, high: float | None
     ) -> None:
-        """Write the Auto-mode heat (low) and cool (high) setpoints."""
+        """Write the Auto-mode heat (low) and cool (high) setpoints that changed."""
+        if self._setpoint_to_skip("cool_setpoint", high):
+            high = None
+        if self._setpoint_to_skip("heat_setpoint", low):
+            low = None
         if low is None and high is None:
             return
         status = self._write_hold_status()
@@ -404,11 +437,13 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
                     self._mac, high, status=status
                 )
                 optimistic["cool_setpoint"] = high
+                self._pending_setpoints["cool_setpoint"] = (high, time.monotonic())
             if low is not None:
                 await self.coordinator.api.async_set_heat_setpoint(
                     self._mac, low, status=status
                 )
                 optimistic["heat_setpoint"] = low
+                self._pending_setpoints["heat_setpoint"] = (low, time.monotonic())
         except ResideoError as err:
             raise HomeAssistantError(f"Failed to set temperature range: {err}") from err
         await self._async_post_write(optimistic)

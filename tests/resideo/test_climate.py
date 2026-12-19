@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
@@ -15,9 +16,10 @@ from homeassistant.components.climate import (
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 
+from custom_components.resideo.aioresideo.objects.events import ResideoLiveFeed
 from custom_components.resideo.climate import RESIDEO_STATUS_TO_PRESET
 from custom_components.resideo.entity import RECONCILE_DELAY
-from tests.homes import load_home
+from tests.homes import captured_pushes, load_home
 
 from .conftest import MAC, advance_time, eid, home_api, setup_integration
 
@@ -219,6 +221,52 @@ async def test_set_range_back_to_the_reported_value_is_sent_while_a_write_is_pen
     assert [call.args for call in api.async_set_heat_setpoint.await_args_list] == [
         (mac, 70.0),
         (mac, 71.0),
+    ]
+
+
+def _captured_setpoint(status: str) -> dict:
+    """The newest captured Setpoint push of the first thermostat with this Status."""
+    device = load_home("jasper-t5-x2-schedule")["data"]["devices"][0]
+    pushes = [v for name, v in captured_pushes(device) if name == "Setpoint"]
+    return copy.deepcopy([v for v in pushes if v["Status"] == status][-1])
+
+
+async def test_set_range_after_the_schedule_took_over_is_sent(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """As captured: heat written, then NoHold put the device back to the schedule's 62. The
+    same heat asked for again under a minute later must be written, not taken as pending."""
+    api, mac, climate_id = await _scheduled_thermostat(hass, mock_config_entry)
+
+    await _set_range(hass, climate_id, 70, 85)
+    confirmed = _captured_setpoint("HoldUntil")
+    confirmed["HeatSetpoint"] = 70  # the device reports the write
+    api.streams[0].on_event(ResideoLiveFeed(mac, "Setpoint", confirmed))
+    api.streams[0].on_event(ResideoLiveFeed(mac, "Setpoint", _captured_setpoint("NoHold")))
+    await hass.async_block_till_done()
+    assert hass.states.get(climate_id).attributes["target_temp_low"] == 62.0
+
+    await _set_range(hass, climate_id, 70, 85)
+    assert [call.args for call in api.async_set_heat_setpoint.await_args_list] == [
+        (mac, 70.0),
+        (mac, 70.0),
+    ]
+
+
+async def test_set_range_after_follow_schedule_is_sent(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """Choosing the schedule drops the pending write before the device has reported it."""
+    api, mac, climate_id = await _scheduled_thermostat(hass, mock_config_entry)
+
+    await _set_range(hass, climate_id, 70, 85)
+    await hass.services.async_call(
+        "climate", "set_preset_mode", {"entity_id": climate_id, "preset_mode": "none"}, blocking=True
+    )
+    await _set_range(hass, climate_id, 70, 85)
+    assert [call.args for call in api.async_set_heat_setpoint.await_args_list] == [
+        (mac, 70.0),
+        (mac, 70.0),
     ]
 
 

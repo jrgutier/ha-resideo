@@ -26,7 +26,7 @@ from homeassistant.components.climate import (
 )
 from homeassistant.components.climate.const import FAN_AUTO, FAN_ON, PRESET_NONE
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -149,6 +149,18 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
         self._attr_unique_id = f"{mac}_climate"
         # Auto-mode end -> (value written, monotonic time), until the device reports it.
         self._pending_setpoints: dict[str, tuple[float, float]] = {}
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        # A pending write is done once the device reports it; after that the reported value
+        # is what a later request compares with, whatever moves it next (schedule, app).
+        device = self.device
+        if device is not None:
+            reported = {"heat_setpoint": device.heat_setpoint, "cool_setpoint": device.cool_setpoint}
+            for key, (value, _sent) in list(self._pending_setpoints.items()):
+                if reported[key] == value:
+                    del self._pending_setpoints[key]
+        super()._handle_coordinator_update()
 
     def _confirmed_values(self) -> dict[str, Any] | None:
         """Current device truth per optimistic facet (see ``OptimisticWriteMixin``)."""
@@ -472,6 +484,8 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
                 f"Preset '{preset_mode}' needs the schedule enabled — with the schedule off the "
                 "thermostat stays in a permanent hold."
             )
+        # The hold decides the setpoints from here, so no earlier write is still on its way.
+        self._pending_setpoints.clear()
         try:
             await self.coordinator.api.async_set_hold(self._mac, status)
         except ResideoError as err:
@@ -483,6 +497,7 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
         mode = HVAC_TO_RESIDEO.get(hvac_mode)
         if mode is None:
             raise ServiceValidationError(f"Unsupported HVAC mode: {hvac_mode}")
+        self._pending_setpoints.clear()
         try:
             await self.coordinator.api.async_set_system_switch(self._mac, mode)
         except ResideoError as err:

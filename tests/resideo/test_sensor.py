@@ -115,3 +115,43 @@ async def test_no_duct_probes_no_duct_sensors(hass: HomeAssistant, mock_config_e
         assert registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_indoor_temperature")
         assert not registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_discharge_air_temperature")
         assert not registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_return_air_temperature")
+
+
+# Created for a thermostat only when it reports the value behind them.
+_REPORTED_ONLY = (
+    "air_quality",
+    "co2_quality",
+    "voc_quality",
+    "humidity_quality",
+    "priority_type",
+    "firmware_version",
+    "fan_reason",
+)
+
+
+async def test_sensors_without_their_data_are_not_created(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """Neither T5+ in this home reports IndoorAirQuality, CurrentPriorityType, FirmwareSystem,
+    FirmwareUpdate or FanReqReasons. These sensors were created anyway and never had a value."""
+    api = home_api(load_home("jasper-t5-x2-schedule"))
+    await setup_integration(hass, mock_config_entry, api)
+    registry = er.async_get(hass)
+
+    assert len(api.macs) == 2
+    for mac in api.macs:
+        assert registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_indoor_temperature")
+        for key in _REPORTED_ONLY:
+            assert registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_{key}") is None, key
+
+
+@pytest.mark.parametrize("home", ["elitepro-s1200-eim-redlink", "elitepro-s1200-redlink"])
+async def test_sensors_with_their_data_are_created(
+    hass: HomeAssistant, mock_config_entry, home: str
+) -> None:
+    api = home_api(load_home(home))
+    await setup_integration(hass, mock_config_entry, api)
+
+    for mac in api.macs:
+        for key in _REPORTED_ONLY:
+            assert hass.states.get(eid(hass, "sensor", f"{mac}_{key}")) is not None, key

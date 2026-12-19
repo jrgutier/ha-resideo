@@ -169,21 +169,27 @@ DEVICE_SENSORS: tuple[ResideoSensorEntityDescription, ...] = (
         value_fn=lambda d: d.thermostat.current_stage,
     ),
     # --- indoor air quality (qualitative, diagnostic) ---
+    # These, priority type and firmware version are absent from both T5+ thermostats in
+    # tests/homes/jasper-t5-x2-schedule.json, and present on the ElitePRO homes.
     ResideoSensorEntityDescription(
         key="air_quality", translation_key="air_quality", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.air_quality,
+        exists_fn=lambda d: d.thermostat.air_quality is not None,
     ),
     ResideoSensorEntityDescription(
         key="co2_quality", translation_key="co2_quality", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.co2_quality,
+        exists_fn=lambda d: d.thermostat.co2_quality is not None,
     ),
     ResideoSensorEntityDescription(
         key="voc_quality", translation_key="voc_quality", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.voc_quality,
+        exists_fn=lambda d: d.thermostat.voc_quality is not None,
     ),
     ResideoSensorEntityDescription(
         key="humidity_quality", translation_key="humidity_quality", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.humidity_quality,
+        exists_fn=lambda d: d.thermostat.humidity_quality is not None,
     ),
     # --- schedule / display / priority (diagnostic) ---
     ResideoSensorEntityDescription(
@@ -197,6 +203,7 @@ DEVICE_SENSORS: tuple[ResideoSensorEntityDescription, ...] = (
     ResideoSensorEntityDescription(
         key="priority_type", translation_key="priority_type", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.current_priority_type,
+        exists_fn=lambda d: d.thermostat.current_priority_type is not None,
     ),
     # --- maintenance / firmware / faults (diagnostic) ---
     ResideoSensorEntityDescription(
@@ -207,6 +214,7 @@ DEVICE_SENSORS: tuple[ResideoSensorEntityDescription, ...] = (
     ResideoSensorEntityDescription(
         key="firmware_version", translation_key="firmware_version", entity_category=DIAG,
         value_fn=lambda d: d.thermostat.firmware_version,
+        exists_fn=lambda d: d.thermostat.firmware_version is not None,
     ),
     ResideoSensorEntityDescription(
         key="fault_count", translation_key="fault_count", entity_category=DIAG,
@@ -227,10 +235,11 @@ DEVICE_SENSORS: tuple[ResideoSensorEntityDescription, ...] = (
         exists_fn=lambda d: d.thermostat.heat_cool_mode is not None,
     ),
     ResideoSensorEntityDescription(
-        # Always present (deterministic across restarts); empty -> None when the fan
-        # isn't being requested for a specific reason.
+        # Created when the thermostat reports FanReqReasons at all (a T5+ doesn't); an empty
+        # list reads None, when the fan isn't being requested for a specific reason.
         key="fan_reason", translation_key="fan_reason", entity_category=DIAG,
         value_fn=lambda d: ", ".join(d.thermostat.fan_request_reasons) or None,
+        exists_fn=lambda d: "FanReqReasons" in d.thermostat.reported,
     ),
     ResideoSensorEntityDescription(
         key="demand_response", translation_key="demand_response", entity_category=DIAG,

@@ -155,3 +155,14 @@ async def test_sensors_with_their_data_are_created(
     for mac in api.macs:
         for key in _REPORTED_ONLY:
             assert hass.states.get(eid(hass, "sensor", f"{mac}_{key}")) is not None, key
+
+
+async def test_no_indoor_humidity_no_humidity_sensor(hass: HomeAssistant, mock_config_entry) -> None:
+    """Jasper_T5 thermostats report no DisplayedIndoorHumidity, so no tile is left at unknown."""
+    api = home_api(load_home("jasper-t5-x2"))
+    await setup_integration(hass, mock_config_entry, api)
+
+    registry = er.async_get(hass)
+    for mac in api.macs:
+        assert registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_indoor_temperature")
+        assert not registry.async_get_entity_id("sensor", DOMAIN, f"{mac}_indoor_humidity")

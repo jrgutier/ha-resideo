@@ -373,3 +373,48 @@ def test_every_preset_has_a_name() -> None:
     ]["preset_mode"]["state"]
     assert set(RESIDEO_STATUS_TO_PRESET.values()) <= set(names)
     assert names["none"] == "Follow schedule"
+
+
+async def test_fahrenheit_faceplate_gets_whole_degrees(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """jasper-t5-x2 accepted 72.1 and 71.1 and pushed back 72 and 71: send what it keeps."""
+    api = home_api(load_home("jasper-t5-x2"))
+    await setup_integration(hass, mock_config_entry, api)
+    climate_id = eid(hass, "climate", f"{api.macs[1]}_climate")
+    assert hass.states.get(climate_id).state == HVACMode.HEAT_COOL
+
+    await hass.services.async_call(
+        "climate",
+        "set_temperature",
+        # The thermostat holds 71-75; both ends round to new whole degrees.
+        {"entity_id": climate_id, "target_temp_low": 69.6, "target_temp_high": 76.4},
+        blocking=True,
+    )
+    api.async_set_heat_setpoint.assert_awaited_once_with(
+        api.macs[1], 70.0, status="PermanentHold"
+    )
+    api.async_set_cool_setpoint.assert_awaited_once_with(
+        api.macs[1], 76.0, status="PermanentHold"
+    )
+    attrs = hass.states.get(climate_id).attributes
+    assert attrs["target_temp_low"] == 70.0
+    assert attrs["target_temp_high"] == 76.0
+
+
+async def test_celsius_faceplate_setpoint_is_sent_unrounded(
+    hass: HomeAssistant, mock_config_entry, mock_api, configuration_data
+) -> None:
+    """No capture shows what a °C faceplate keeps of a fractional °F setpoint, so pass it on."""
+    configuration_data["Reported"]["TemperatureUnits"] = "C"
+    await setup_integration(hass, mock_config_entry, mock_api)
+
+    await hass.services.async_call(
+        "climate",
+        "set_temperature",
+        {"entity_id": eid(hass, "climate", f"{MAC}_climate"), "temperature": 74.6},
+        blocking=True,
+    )
+    mock_api.async_set_cool_setpoint.assert_awaited_once_with(
+        MAC, 74.6, status="PermanentHold"
+    )

@@ -348,13 +348,18 @@ class ResideoClimate(OptimisticWriteMixin, ResideoEntity, ClimateEntity):
         App parity: while following an enabled schedule (NoHold) — or already in a temporary
         hold — a setpoint change becomes a TemporaryHold that reverts at the next schedule
         period. Otherwise (schedule off, permanent/special holds) it is a PermanentHold.
-        TemporaryHold-on-write is schema-confirmed — TODO verify live.
+
+        HoldUntil is what a Jasper T5+ reports after a TemporaryHold write, with ``HoldUntil``
+        equal to ``NextPeriodTime``. A second TemporaryHold write during it was applied and
+        kept the same end time (home ``jasper-t5-x2-schedule``, 21:59:00-03). Writing
+        PermanentHold there would cancel the return to the schedule.
         """
         device = self.device
         if (
             device
             and device.schedule_enabled
-            and device.setpoint_status in (SETPOINT_NO_HOLD, SETPOINT_TEMPORARY_HOLD)
+            and device.setpoint_status
+            in (SETPOINT_NO_HOLD, SETPOINT_TEMPORARY_HOLD, SETPOINT_HOLD_UNTIL)
         ):
             return SETPOINT_TEMPORARY_HOLD
         return SETPOINT_PERMANENT_HOLD

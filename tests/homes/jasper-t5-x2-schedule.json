@@ -1,0 +1,1198 @@
+{
+  "home": {
+    "integration_version": "0.5.0",
+    "home_assistant_version": "2026.12.2",
+    "name": "jasper-t5-x2-schedule",
+    "hardware": "Two Jasper T5+ thermostats, no accessories; schedule on for one"
+  },
+  "data": {
+    "account": {
+      "data": {
+        "id": "**REDACTED**",
+        "firstName": "**REDACTED**",
+        "lastName": "**REDACTED**",
+        "contactEmail": "**REDACTED**",
+        "primaryPhoneNumber": "**REDACTED**",
+        "countryCode": "US",
+        "locale": "en_US",
+        "consumerUsers": [
+          {
+            "id": "**REDACTED**",
+            "role": "OWNER",
+            "consumerAccount": {
+              "id": "**REDACTED**",
+              "consumerAccountClassification": "RESIDENTIAL",
+              "locations": [
+                {
+                  "id": "**REDACTED**",
+                  "name": "**REDACTED**",
+                  "consumerAccountId": "**REDACTED**",
+                  "address": "**REDACTED**",
+                  "geoCoordinate": "**REDACTED**",
+                  "consumerDevices": [
+                    {
+                      "id": "**REDACTED**",
+                      "name": "**REDACTED**",
+                      "consumerDeviceLocationId": "**REDACTED**",
+                      "device": {
+                        "id": "**REDACTED**",
+                        "deviceId": "**REDACTED**",
+                        "product": {
+                          "productName": "T5+ Smart Thermostat",
+                          "productCategories": [
+                            "AIR"
+                          ],
+                          "productFamily": "Thermostat",
+                          "productPlatform": "Jasper"
+                        },
+                        "globalDeviceType": "Jasper_T5"
+                      },
+                      "createdAt": "**REDACTED**",
+                      "updatedAt": "**REDACTED**",
+                      "compositionMode": "STANDALONE"
+                    },
+                    {
+                      "id": "**REDACTED**",
+                      "name": "**REDACTED**",
+                      "consumerDeviceLocationId": "**REDACTED**",
+                      "device": {
+                        "id": "**REDACTED**",
+                        "deviceId": "**REDACTED**",
+                        "product": {
+                          "productName": "T5+ Smart Thermostat",
+                          "productCategories": [
+                            "AIR"
+                          ],
+                          "productFamily": "Thermostat",
+                          "productPlatform": "Jasper"
+                        },
+                        "globalDeviceType": "Jasper_T5"
+                      },
+                      "createdAt": "**REDACTED**",
+                      "updatedAt": "**REDACTED**",
+                      "compositionMode": "STANDALONE"
+                    }
+                  ],
+                  "weatherLocationId": "**REDACTED**",
+                  "timeZone": "America/Chicago",
+                  "isConfirmed": false
+                }
+              ]
+            }
+          }
+        ],
+        "pendingServices": [],
+        "consentRequired": false
+      },
+      "errors": []
+    },
+    "account_devices": [
+      {
+        "model": "Jasper_T5",
+        "kind": "LyricThermostatDevice",
+        "supported": true
+      },
+      {
+        "model": "Jasper_T5",
+        "kind": "LyricThermostatDevice",
+        "supported": true
+      }
+    ],
+    "capture_since": "2026-12-18T21:25:06.973+00:00",
+    "devices": [
+      {
+        "shadow": {
+          "DeviceId": "**REDACTED**",
+          "Reported": {
+            "DeviceName": "**REDACTED**",
+            "DataSyncInfo": {
+              "State": "Completed",
+              "TransactionId": "J-FyHZTLdnddhKqp"
+            },
+            "SystemSwitch": "Auto",
+            "HeatCoolMode": "Heat",
+            "Setpoint": {
+              "SetpointStatus": "HoldUntil",
+              "HeatSetpoint": 71.0,
+              "CoolSetpoint": 85.0,
+              "EndHeatSetpoint": 62.0,
+              "EndCoolSetpoint": 85.0,
+              "HoldUntil": "18:00:00",
+              "NextPeriodTime": "18:00:00"
+            },
+            "DisplayedIndoorTemperature": 71,
+            "DisplayedOutdoorTemperature": 60.8,
+            "DisplayedOutdoorHumidity": 46,
+            "FanSwitch": {
+              "Position": "Auto"
+            },
+            "FanReq": 0,
+            "OperationStatus": {
+              "Mode": "EquipmentOff",
+              "FanRequest": false,
+              "CirculationFanRequest": false
+            },
+            "HeatAndCoolDemand": {
+              "CurrentStage": 0,
+              "Demand": 0,
+              "Mode": "Heat",
+              "StagesOn": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "FanRequest": false,
+              "CirculationFanRequest": false
+            },
+            "VacationHold": {
+              "Enabled": false
+            },
+            "VentilationTimer": 0,
+            "VentilationCoreTimer": 0,
+            "ActiveAdaptiveRecoveryMode": "AdaptiveIntelligentRecovery",
+            "IsAdaptiveRecoveryActive": false,
+            "ScheduleEnabled": true,
+            "Online": true,
+            "ThermostatFaults": [],
+            "BackLightState": "Inactive",
+            "CurrentSchedulePeriod": {
+              "Day": "Monday",
+              "Period": "Away"
+            },
+            "ScheduleType": {
+              "ScheduleType": "Timed",
+              "ScheduleSubtype": "NA"
+            },
+            "DemandResponseState": {
+              "EventId": -1,
+              "AffectedDevices": [
+                "Hvac"
+              ],
+              "IsOptOutable": false,
+              "IsLocallyOptOutable": true,
+              "OptedOut": false,
+              "Phases": [],
+              "CurrentDrEventState": "NotStarted"
+            },
+            "RegistrationDate": "**REDACTED**",
+            "LastConnectivityStatusChange": "2026-12-14T05:21:41.924+00:00",
+            "AirFilterReminders": {
+              "1": {
+                "RemainingDays": 0,
+                "IsAlertRaised": false
+              },
+              "2": {
+                "RemainingDays": 0,
+                "IsAlertRaised": false
+              }
+            },
+            "ZoneData": {
+              "ZoneValues": {},
+              "ZoneAttributes": {},
+              "ZoneSummary": {}
+            },
+            "ZoneAccessories": {
+              "ZoneAccessories": []
+            },
+            "ThermostatDhwZone": {}
+          },
+          "Desired": {
+            "ZoneData": {
+              "ZoneValues": {},
+              "ZoneAttributes": {},
+              "ZoneSummary": {}
+            },
+            "ZoneAccessories": {
+              "ZoneAccessories": []
+            },
+            "ThermostatDhwZone": {}
+          }
+        },
+        "rooms": {},
+        "configuration": {
+          "DeviceId": "**REDACTED**",
+          "Reported": {
+            "FanSwitchCapabilities": {
+              "Positions": [
+                "On",
+                "Auto",
+                "Circulate"
+              ],
+              "MaxSpeed": 1
+            },
+            "SystemSwitchCapabilities": [
+              "EmergencyHeat",
+              "Heat",
+              "Off",
+              "Cool",
+              "Auto"
+            ],
+            "MinimumCoolSetpointAllowed": 68.0,
+            "MaximumCoolSetpointAllowed": 90.0,
+            "MinimumHeatSetpointAllowed": 50.0,
+            "MaximumHeatSetpointAllowed": 85.0,
+            "SetpointDeadband": 0.0,
+            "BackLightIntensity": 0,
+            "MaximumBackLightIntensity": 5,
+            "MinimumBackLightIntensity": 0,
+            "AllowedAdaptiveRecoveryModes": [
+              "None",
+              "AdaptiveIntelligentRecovery"
+            ],
+            "TemperatureUnits": "F",
+            "SupportedCapabilities": [
+              "BackLight",
+              "DehumidificationTimer",
+              "Fan",
+              "HumidificationTimer",
+              "AdaptiveIntellegentRecovery",
+              "VentilationTimer",
+              "TemperatureControl"
+            ],
+            "ScheduleCapabilities": {
+              "AvailableScheduleTypes": [
+                "None",
+                "Geofenced",
+                "GeofencedWithSleep",
+                "TimedNorthAmerica"
+              ],
+              "SchedulableFan": false,
+              "SchedulableSysSwitchOff": false
+            },
+            "AllowedTimeIncrements": 15,
+            "SystemConfiguration": {
+              "HeatingSystem": "CompressorHeat",
+              "HeatingStages": 2,
+              "CoolingSystem": "CompressorCool",
+              "CoolingStages": 1
+            },
+            "TemperatureUnitsWritable": false,
+            "Backlight": {
+              "Inactive": 0
+            },
+            "BacklightCapability": {
+              "Inactive": {
+                "Minimum": 0,
+                "Maximum": 5
+              }
+            }
+          },
+          "Desired": {}
+        },
+        "priority": {
+          "DeviceId": "**REDACTED**",
+          "PriorityStatus": "HoldUntil",
+          "HoldUntil": "18:00:00"
+        },
+        "pushes": {
+          "DisplayedIndoorTemperature": {
+            "merged_in_memory": true,
+            "count": 2,
+            "first_seen": "2026-12-18T21:33:11.480+00:00",
+            "last_seen": "2026-12-18T22:01:03.871+00:00",
+            "shapes": [
+              {
+                "count": 2,
+                "samples": [
+                  {
+                    "at": "2026-12-18T22:01:03.871+00:00",
+                    "value": {
+                      "Value": 71,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:33:11.480+00:00",
+                    "value": {
+                      "Value": 72,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "DisplayedOutdoorHumidity": {
+            "merged_in_memory": true,
+            "count": 1,
+            "first_seen": "2026-12-18T21:29:56.332+00:00",
+            "last_seen": "2026-12-18T21:29:56.332+00:00",
+            "shapes": [
+              {
+                "count": 1,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:29:56.332+00:00",
+                    "value": {
+                      "Value": 46,
+                      "Sensor": "Ok"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "DisplayedOutdoorTemperature": {
+            "merged_in_memory": true,
+            "count": 2,
+            "first_seen": "2026-12-18T21:29:56.340+00:00",
+            "last_seen": "2026-12-18T21:59:56.551+00:00",
+            "shapes": [
+              {
+                "count": 2,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:59:56.551+00:00",
+                    "value": {
+                      "Value": 60.8,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:29:56.340+00:00",
+                    "value": {
+                      "Value": 60.6,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "OperationStatus": {
+            "merged_in_memory": true,
+            "count": 2,
+            "first_seen": "2026-12-18T21:51:11.033+00:00",
+            "last_seen": "2026-12-18T21:51:48.080+00:00",
+            "shapes": [
+              {
+                "count": 2,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:51:48.080+00:00",
+                    "value": {
+                      "curStg": 0,
+                      "Mode": "EquipmentOff",
+                      "Fan": false,
+                      "CircFan": false
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:51:11.033+00:00",
+                    "value": {
+                      "curStg": 1,
+                      "Mode": "Heat",
+                      "Fan": true,
+                      "CircFan": false
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "Setpoint": {
+            "merged_in_memory": true,
+            "count": 17,
+            "first_seen": "2026-12-18T21:51:09.062+00:00",
+            "last_seen": "2026-12-18T21:59:03.010+00:00",
+            "shapes": [
+              {
+                "count": 6,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:59:03.010+00:00",
+                    "value": {
+                      "Status": "HoldUntil",
+                      "HeatSetpoint": 71,
+                      "CoolSetpoint": 85,
+                      "HoldUntilTime": "18:00:00",
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:59:01.245+00:00",
+                    "value": {
+                      "Status": "HoldUntil",
+                      "HeatSetpoint": 62,
+                      "CoolSetpoint": 85,
+                      "HoldUntilTime": "18:00:00",
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:52:17.282+00:00",
+                    "value": {
+                      "Status": "HoldUntil",
+                      "HeatSetpoint": 71,
+                      "CoolSetpoint": 85,
+                      "HoldUntilTime": "18:00:00",
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  }
+                ]
+              },
+              {
+                "count": 11,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:53:12.362+00:00",
+                    "value": {
+                      "Status": "NoHold",
+                      "HeatSetpoint": 62,
+                      "CoolSetpoint": 85,
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:52:50.588+00:00",
+                    "value": {
+                      "Status": "PermanentHold",
+                      "HeatSetpoint": 71,
+                      "CoolSetpoint": 75,
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:51:57.719+00:00",
+                    "value": {
+                      "Status": "NoHold",
+                      "HeatSetpoint": 62,
+                      "CoolSetpoint": 85,
+                      "NextPeriodTime": "18:00:00",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "writes": [
+          {
+            "at": "2026-12-18T21:51:07.697+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "zXuM1FDYz5dhOGDz"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:09.786+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:07.874+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "ZNMaYmDf29ZGCQLs"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:11.863+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:10.592+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "MkMJLZ6kUUuX52vm"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:14.206+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:10.901+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "mLcO2L4qSjIJpFPy"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:15.746+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:11.507+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "5owD9w6Z5ZwxCG4O"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:17.815+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:11.675+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "G-HoFoUtyK8GMLZw"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:20.762+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:12.006+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "ClCiHRIhHyMnWfG9"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:22.751+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:12.203+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 83.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "O1bHspIFm9QRCqfC"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:26.938+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:13.024+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "L2zzG8iddpQ5oB2o"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:29.792+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:13.189+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 83.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "bUjQ2eOdeYzDlOXa"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:32.723+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:14.821+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 83.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "MywLrS8jQOod7y-O"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:35.786+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:15.000+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 83.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "CNRELHFqj7RVFQGc"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:38.569+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:20.852+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "i4quxJ3qhSNVMWgM"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:41.501+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:21.024+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 83.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "TyomrRqYOKvbcoxS"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:44.453+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:22.994+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "ysX7Au3C3o5-D1jA"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:47.303+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:23.181+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 71.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "tB0LvxA8i6NF-e_4"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:50.351+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:26.551+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 73.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "yYC1JSmckr-c0l4D"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:53.208+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:26.712+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 71.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "MB5owcOLdQzlRDxr"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:51:56.180+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:51:34.898+00:00",
+            "command": "hold",
+            "body": {
+              "Status": "NoHold",
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "5wosT8CYOX1DCWOz"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:52:01.316+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:52:13.936+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "XkK3cNTQd9eI5u0B"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:52:16.023+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:52:14.106+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 71.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "p8R_HGvnscqnz4Ib"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:52:17.296+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:52:49.202+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 75.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "pwuL9L8MxlXUzVR4"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:52:51.260+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:52:49.428+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "PermanentHold",
+              "SetpointValue": 71.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "CDCQAQRHbf6I6fOh"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:52:53.226+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:53:10.966+00:00",
+            "command": "hold",
+            "body": {
+              "Status": "NoHold",
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "w7qny_X8_1nGOIYg"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:53:13.012+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:58:59.896+00:00",
+            "command": "coolSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 85.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "AnNd_7oMH2xm4Rih"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:59:01.681+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          },
+          {
+            "at": "2026-12-18T21:59:00.681+00:00",
+            "command": "heatSetpoint",
+            "body": {
+              "SetpointStatus": "TemporaryHold",
+              "SetpointValue": 71.0,
+              "ChannelId": "ds-notification-service"
+            },
+            "result": {
+              "TransactionId": "bMlVwDJoPkAYK4G9"
+            },
+            "confirmation": {
+              "at": "2026-12-18T21:59:03.012+00:00",
+              "change": "changeSetpoint",
+              "direction": "AppInitiated",
+              "success": true
+            }
+          }
+        ],
+        "drift": {
+          "pushes_merged_since_read": 2,
+          "shadow": [],
+          "rooms": []
+        }
+      },
+      {
+        "shadow": {
+          "DeviceId": "**REDACTED**",
+          "Reported": {
+            "DeviceName": "**REDACTED**",
+            "DataSyncInfo": {
+              "State": "Completed",
+              "TransactionId": "CFWKjkHfXrBCTcui"
+            },
+            "SystemSwitch": "Auto",
+            "HeatCoolMode": "Heat",
+            "Setpoint": {
+              "SetpointStatus": "PermanentHold",
+              "HeatSetpoint": 71.0,
+              "CoolSetpoint": 75.0
+            },
+            "DisplayedIndoorTemperature": 71.0,
+            "DisplayedOutdoorTemperature": 60.8,
+            "DisplayedOutdoorHumidity": 46,
+            "FanSwitch": {
+              "Position": "Auto"
+            },
+            "FanReq": 0,
+            "OperationStatus": {
+              "Mode": "EquipmentOff",
+              "FanRequest": false,
+              "CirculationFanRequest": false
+            },
+            "HeatAndCoolDemand": {
+              "CurrentStage": 0,
+              "Demand": 0,
+              "Mode": "Heat",
+              "StagesOn": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "FanRequest": false,
+              "CirculationFanRequest": false
+            },
+            "VacationHold": {
+              "Enabled": false
+            },
+            "VentilationTimer": 0,
+            "VentilationCoreTimer": 0,
+            "ActiveAdaptiveRecoveryMode": "AdaptiveIntelligentRecovery",
+            "IsAdaptiveRecoveryActive": false,
+            "ScheduleEnabled": false,
+            "Online": true,
+            "ThermostatFaults": [],
+            "BackLightState": "Inactive",
+            "CurrentSchedulePeriod": {
+              "Day": "Monday",
+              "Period": "Away"
+            },
+            "ScheduleType": {
+              "ScheduleType": "Timed",
+              "ScheduleSubtype": "NA"
+            },
+            "DemandResponseState": {
+              "EventId": -1,
+              "AffectedDevices": [
+                "Hvac"
+              ],
+              "IsOptOutable": false,
+              "IsLocallyOptOutable": true,
+              "OptedOut": false,
+              "Phases": [],
+              "CurrentDrEventState": "NotStarted"
+            },
+            "RegistrationDate": "**REDACTED**",
+            "LastConnectivityStatusChange": "2026-12-14T06:07:15.730+00:00",
+            "AirFilterReminders": {
+              "1": {
+                "RemainingDays": 0,
+                "IsAlertRaised": false
+              },
+              "2": {
+                "RemainingDays": 0,
+                "IsAlertRaised": false
+              }
+            },
+            "ZoneData": {
+              "ZoneValues": {},
+              "ZoneAttributes": {},
+              "ZoneSummary": {}
+            },
+            "ZoneAccessories": {
+              "ZoneAccessories": []
+            },
+            "ThermostatDhwZone": {}
+          },
+          "Desired": {
+            "ZoneData": {
+              "ZoneValues": {},
+              "ZoneAttributes": {},
+              "ZoneSummary": {}
+            },
+            "ZoneAccessories": {
+              "ZoneAccessories": []
+            },
+            "ThermostatDhwZone": {}
+          }
+        },
+        "rooms": {},
+        "configuration": {
+          "DeviceId": "**REDACTED**",
+          "Reported": {
+            "FanSwitchCapabilities": {
+              "Positions": [
+                "On",
+                "Auto",
+                "Circulate"
+              ],
+              "MaxSpeed": 1
+            },
+            "SystemSwitchCapabilities": [
+              "EmergencyHeat",
+              "Heat",
+              "Off",
+              "Cool",
+              "Auto"
+            ],
+            "MinimumCoolSetpointAllowed": 68.0,
+            "MaximumCoolSetpointAllowed": 90.0,
+            "MinimumHeatSetpointAllowed": 50.0,
+            "MaximumHeatSetpointAllowed": 85.0,
+            "SetpointDeadband": 0.0,
+            "BackLightIntensity": 0,
+            "MaximumBackLightIntensity": 5,
+            "MinimumBackLightIntensity": 0,
+            "AllowedAdaptiveRecoveryModes": [
+              "None",
+              "AdaptiveIntelligentRecovery"
+            ],
+            "TemperatureUnits": "F",
+            "SupportedCapabilities": [
+              "BackLight",
+              "DehumidificationTimer",
+              "Fan",
+              "HumidificationTimer",
+              "AdaptiveIntellegentRecovery",
+              "VentilationTimer",
+              "TemperatureControl"
+            ],
+            "ScheduleCapabilities": {
+              "AvailableScheduleTypes": [
+                "None",
+                "Geofenced",
+                "GeofencedWithSleep",
+                "TimedNorthAmerica"
+              ],
+              "SchedulableFan": false,
+              "SchedulableSysSwitchOff": false
+            },
+            "AllowedTimeIncrements": 15,
+            "SystemConfiguration": {
+              "HeatingSystem": "CompressorHeat",
+              "HeatingStages": 2,
+              "CoolingSystem": "CompressorCool",
+              "CoolingStages": 1
+            },
+            "TemperatureUnitsWritable": false,
+            "Backlight": {
+              "Inactive": 0
+            },
+            "BacklightCapability": {
+              "Inactive": {
+                "Minimum": 0,
+                "Maximum": 5
+              }
+            }
+          },
+          "Desired": {}
+        },
+        "priority": {
+          "DeviceId": "**REDACTED**",
+          "PriorityStatus": "PermanentHold"
+        },
+        "pushes": {
+          "DisplayedOutdoorHumidity": {
+            "merged_in_memory": true,
+            "count": 1,
+            "first_seen": "2026-12-18T21:43:16.240+00:00",
+            "last_seen": "2026-12-18T21:43:16.240+00:00",
+            "shapes": [
+              {
+                "count": 1,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:43:16.240+00:00",
+                    "value": {
+                      "Value": 46,
+                      "Sensor": "Ok"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "DisplayedOutdoorTemperature": {
+            "merged_in_memory": true,
+            "count": 2,
+            "first_seen": "2026-12-18T21:43:16.173+00:00",
+            "last_seen": "2026-12-18T21:58:16.317+00:00",
+            "shapes": [
+              {
+                "count": 2,
+                "samples": [
+                  {
+                    "at": "2026-12-18T21:58:16.317+00:00",
+                    "value": {
+                      "Value": 60.8,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  },
+                  {
+                    "at": "2026-12-18T21:43:16.173+00:00",
+                    "value": {
+                      "Value": 60.6,
+                      "Sensor": "Ok",
+                      "DevicePreferredTemperatureUnits": "F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "writes": [],
+        "drift": {
+          "pushes_merged_since_read": 0,
+          "shadow": [],
+          "rooms": []
+        }
+      }
+    ]
+  }
+}

@@ -16,8 +16,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.resideo.climate import RESIDEO_STATUS_TO_PRESET
+from tests.homes import load_home
 
-from .conftest import MAC, advance_time, eid, setup_integration
+from .conftest import MAC, advance_time, eid, home_api, setup_integration
 
 STRINGS = Path(__file__).parents[2] / "custom_components" / "resideo" / "strings.json"
 
@@ -107,6 +108,30 @@ async def test_set_temperature_following_schedule_uses_temporary_hold(
         MAC, 74.0, status="TemporaryHold"
     )
     assert hass.states.get(climate_id).attributes["preset_mode"] == "temporary_hold"
+
+
+async def test_set_temperature_during_a_hold_until_stays_temporary(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """A TemporaryHold write comes back as HoldUntil, with the time the schedule resumes.
+
+    The first thermostat in this home was captured in that state, after a TemporaryHold
+    write. The next change must stay temporary too; a PermanentHold would quietly cancel
+    the return to the schedule.
+    """
+    api = home_api(load_home("jasper-t5-x2-schedule"))
+    await setup_integration(hass, mock_config_entry, api)
+    mac = api.macs[0]
+    climate_id = eid(hass, "climate", f"{mac}_climate")
+    assert hass.states.get(climate_id).attributes["preset_mode"] == "hold_until"
+
+    await hass.services.async_call(
+        "climate",
+        "set_temperature",
+        {"entity_id": climate_id, "target_temp_low": 70, "target_temp_high": 85},
+        blocking=True,
+    )
+    api.async_set_heat_setpoint.assert_awaited_once_with(mac, 70.0, status="TemporaryHold")
 
 
 async def test_set_temperature_range_in_auto(

@@ -21,6 +21,8 @@ from tests.homes import load_home
 
 from .conftest import MAC, advance_time, eid, home_api, setup_integration
 
+STRINGS = Path(__file__).parents[2] / "custom_components" / "resideo" / "strings.json"
+
 
 @pytest.fixture
 def climate_id(hass: HomeAssistant, init_integration) -> str:

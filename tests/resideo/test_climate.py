@@ -16,11 +16,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 
 from custom_components.resideo.climate import RESIDEO_STATUS_TO_PRESET
+from custom_components.resideo.entity import RECONCILE_DELAY
 from tests.homes import load_home
 
 from .conftest import MAC, advance_time, eid, home_api, setup_integration
-
-STRINGS = Path(__file__).parents[2] / "custom_components" / "resideo" / "strings.json"
 
 
 @pytest.fixture
@@ -158,6 +157,67 @@ async def test_set_temperature_range_in_auto(
     attrs = hass.states.get(climate_id).attributes
     assert attrs["target_temp_low"] == 64.0
     assert attrs["target_temp_high"] == 78.0
+
+
+async def _scheduled_thermostat(hass: HomeAssistant, mock_config_entry):
+    """The first thermostat of jasper-t5-x2-schedule: Auto, 71-85, as captured."""
+    api = home_api(load_home("jasper-t5-x2-schedule"))
+    await setup_integration(hass, mock_config_entry, api)
+    mac = api.macs[0]
+    return api, mac, eid(hass, "climate", f"{mac}_climate")
+
+
+async def _set_range(hass: HomeAssistant, climate_id: str, low: float, high: float) -> None:
+    await hass.services.async_call(
+        "climate",
+        "set_temperature",
+        {"entity_id": climate_id, "target_temp_low": low, "target_temp_high": high},
+        blocking=True,
+    )
+
+
+async def test_set_range_writes_only_the_side_that_changed(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """The frontend sends both ends on every change. Each end is its own PUT, and the
+    capture shows one write of the pair moving one setpoint, so the other is not sent."""
+    api, mac, climate_id = await _scheduled_thermostat(hass, mock_config_entry)
+
+    await _set_range(hass, climate_id, 70, 85)
+    api.async_set_heat_setpoint.assert_awaited_once()
+    assert api.async_set_heat_setpoint.await_args.args == (mac, 70.0)
+    api.async_set_cool_setpoint.assert_not_awaited()
+    assert hass.states.get(climate_id).attributes["target_temp_low"] == 70.0
+
+
+async def test_set_range_repeated_before_the_device_reports_it_sends_nothing(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """In the captured burst, three of nine calls repeated both ends of the previous one."""
+    api, _mac, climate_id = await _scheduled_thermostat(hass, mock_config_entry)
+
+    await _set_range(hass, climate_id, 70, 85)
+    await _set_range(hass, climate_id, 70, 85)
+    api.async_set_heat_setpoint.assert_awaited_once()
+    api.async_set_cool_setpoint.assert_not_awaited()
+
+
+async def test_set_range_back_to_the_reported_value_is_sent_while_a_write_is_pending(
+    hass: HomeAssistant, mock_config_entry
+) -> None:
+    """The device confirmed writes up to 29.5 s late, after the optimistic value had gone.
+    Going back to the value it still reports must be written, or the pending write wins."""
+    api, mac, climate_id = await _scheduled_thermostat(hass, mock_config_entry)
+
+    await _set_range(hass, climate_id, 70, 85)
+    await advance_time(hass, RECONCILE_DELAY + 1)  # the device still reports 71
+    assert hass.states.get(climate_id).attributes["target_temp_low"] == 71.0
+
+    await _set_range(hass, climate_id, 71, 85)
+    assert [call.args for call in api.async_set_heat_setpoint.await_args_list] == [
+        (mac, 70.0),
+        (mac, 71.0),
+    ]
 
 
 async def test_set_temperature_while_off_is_rejected(
